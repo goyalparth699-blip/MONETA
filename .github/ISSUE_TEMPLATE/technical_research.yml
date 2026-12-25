@@ -1,0 +1,36 @@
+name: Technical Research / ADR Spike
+description: Propose architectural research, security threat analysis, or an Architecture Decision Record (ADR).
+title: "[Research]: "
+labels: ["research"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Architectural / Technical Question
+      description: What decision, constraint, trade-off, or Apple framework behavior needs investigation?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & Affected Modules
+      description: Which bounded contexts, phases, or non-functional requirements (correctness, security, performance, migrations) are impacted?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Options / Alternatives to Evaluate
+      description: List native Apple approaches and trade-offs to compare (remember external dependencies are disallowed by default).
+    validations:
+      required: true
+  - type: textarea
+    id: exit_criteria
+    attributes:
+      label: Exit Criteria
+      description: What deliverable concludes this research (e.g., ADR in docs/adr/, prototype benchmark, schema migration validation)?
+      value: |
+        - Documented findings and trade-offs
+        - Draft or accepted ADR under `docs/adr/` (if architectural)
+    validations:
+      required: true

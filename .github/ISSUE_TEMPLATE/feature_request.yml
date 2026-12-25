@@ -1,0 +1,67 @@
+name: Feature Request
+description: Propose a new feature or enhancement aligned with MONETA's phased roadmap.
+title: "[Feature]: "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please align all feature proposals with `AGENTS.md` and `MONETA_BLUEPRINT.md`.
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Target Development Phase
+      description: Which roadmap phase does this feature belong to?
+      options:
+        - phase-0 (Engineering Foundation)
+        - phase-1 (UI Foundation)
+        - phase-2 (Financial Core)
+        - phase-3 (Money Management)
+        - phase-4 (Wealth Management)
+        - phase-5 (Analytics)
+        - phase-6 (AI Integration)
+        - phase-7 (Financial Connectivity)
+        - phase-8 (Production Readiness)
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Primary Module / Domain
+      options:
+        - Dashboard
+        - Accounts
+        - Transactions
+        - Money Management
+        - Wealth Management
+        - Analytics
+        - AI Assistant
+        - Security & Persistence
+        - Design System / UI
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement & User Need
+      description: What problem does this solve for a single-user local-first macOS finance workflow?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution & Architectural Fit
+      description: Describe the expected behavior, bounded contexts touched, and any data model or UI changes.
+    validations:
+      required: true
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: Engineering & Security Compliance
+      options:
+        - label: Uses Decimal or integer minor currency units only (never Float or Double)
+          required: true
+        - label: Preserves local-first privacy and avoids prohibited technologies/scraping
+          required: true
+        - label: Does not double-count transfers or credit-card repayments
+          required: false

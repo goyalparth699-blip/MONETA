@@ -1,0 +1,67 @@
+name: Bug Report
+description: Report a defect, financial calculation discrepancy, UI issue, or crash in MONETA.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical (Financial integrity / data loss / security)
+        - High (Core workflow blocked or crash)
+        - Medium (Incorrect behavior with workaround)
+        - Low (Visual polish / minor UX issue)
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Financial Logic / Calculations
+        - Persistence / SwiftData / Migrations
+        - Statement Import (CSV / PDF)
+        - Security / Privacy / Keychain / Logging
+        - SwiftUI / AppKit / Accessibility
+        - Wealth / Portfolio Valuation
+        - Analytics / Charts
+        - AI Assistant
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear explanation of what went wrong. (Do NOT paste real bank statements, account numbers, or sensitive financial amounts.)
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal synthetic steps or test inputs to reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: Describe expected financial/UI outcome versus observed outcome.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: macOS version, Xcode version, Swift version, and branch/commit SHA.
+      placeholder: "macOS 26.x, Xcode 27.3, Swift 6.4.4"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Privacy Confirmation
+      options:
+        - label: I confirmed no personal financial records, account numbers, secrets, or PII are included in this report.
+          required: true
